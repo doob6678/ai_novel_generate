@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.feizhu.aimarket.mapper.BookMapper">
+
+    <resultMap id="BaseResultMap" type="cn.feizhu.aimarket.model.domain.Book">
+            <id property="id" column="id" jdbcType="BIGINT"/>
+            <result property="userId" column="user_id" jdbcType="BIGINT"/>
+            <result property="appId" column="app_id" jdbcType="BIGINT"/>
+            <result property="title" column="title" jdbcType="VARCHAR"/>
+            <result property="uri" column="uri" jdbcType="VARCHAR"/>
+            <result property="cover" column="cover" jdbcType="VARCHAR"/>
+            <result property="description" column="description" jdbcType="VARCHAR"/>
+            <result property="downloads" column="downloads" jdbcType="BIGINT"/>
+            <result property="isPublic" column="is_public" jdbcType="TINYINT"/>
+            <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+            <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,user_id,app_id,
+        title,uri,cover,description,
+        downloads,is_public,create_time,
+        update_time
+    </sql>
+    <select id="loadBooks" resultType="cn.feizhu.aimarket.model.domain.Book">
+        SELECT
+            id,
+            user_id,
+            app_id,
+            title,
+            uri,
+            cover,
+            description,
+            downloads,
+            is_public,
+            create_time,
+            update_time
+        FROM book
+        WHERE user_id = #{userId}
+        AND app_id = #{appId}
+        ORDER BY create_time DESC
+    </select>
+</mapper>
